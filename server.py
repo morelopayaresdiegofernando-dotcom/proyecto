@@ -1,14 +1,9 @@
-"""
-Servidor local para el proyecto.
-Ejecutar: python server.py
-Luego abrir: http://localhost:8000
-"""
 import http.server
 import webbrowser
 import threading
 import os
 
-PORT = 8000
+PORT = int(os.environ.get("PORT", 8000))
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 class Handler(http.server.SimpleHTTPRequestHandler):
